@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<mapper namespace="user">
+    <select id="selectById" parameterType="int" resultType="org.apache.ibatis.User">
+        select * from yuser where id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="User">
+        insert into yuser(id, name, age) values(#{id}, #{name}, #{age})
+    </insert>
+
+    <update id="updateAge">
+        update yuser set name = #{name} where id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        delete from yuser where id = #{id}
+    </delete>
+
+    <!-- 结果映射（可选：列名和字段名不一致时用） -->
+    <resultMap id="userMap" type="User">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="age" column="age"/>
+    </resultMap>
+</mapper>
