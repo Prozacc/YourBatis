@@ -71,6 +71,10 @@ public class XMLMapperBuilder {
                 mappedStatement.setResultType(attrs.get("resultType"));
 
                 String fullId = namespace + "." + attrs.get("id");
+                String resultMap = attrs.get("resultMap");
+                if (resultMap != null) {
+                    mappedStatement.setResultMapId(fullId + "." + resultMap);
+                }
                 configuration.getMappedStatementMap().put(fullId, mappedStatement);
             }
 

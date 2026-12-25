@@ -4,11 +4,13 @@ import org.apache.ibatis.mapping.Environment;
 import org.w3c.dom.*;
 import org.xml.sax.SAXException;
 
+import javax.sql.DataSource;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
 import java.io.IOException;
 import java.io.InputStream;
+import java.security.cert.PolicyNode;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -30,7 +32,6 @@ public class XMLConfigBuilder {
                 .getResourceAsStream("org/apache/ibatis/config.xml");
 
         Environment environ = new Environment();
-        UnpooledDataSource ds = new UnpooledDataSource();
         Document doc = builder.parse(in);
         Element root = doc.getDocumentElement();
         Element environments = (Element) root.getElementsByTagName("environments").item(0);
@@ -57,10 +58,17 @@ public class XMLConfigBuilder {
             results.put(property.getAttribute("name"), property.getAttribute("value"));
         }
         environ.setType(type);
-        environ.setDataSource(ds);
         environ.setId(defaultEnvironment);
-        ds.setProperties(results.get("driver"), results.get("url"), results.get("username"), results.get("password"));
+        if ("UNPOOLED".equals(type)) {
+            UnpooledDataSource ds = new UnpooledDataSource();
+            environ.setDataSource(ds);
+            ds.setProperties(results.get("driver"), results.get("url"), results.get("username"), results.get("password"));
+        } else {
+            PooledDataSource ds = new PooledDataSource();
+            environ.setDataSource(ds);
+            ds.setProperties(results.get("driver"), results.get("url"), results.get("username"), results.get("password"));
+        }
         configuration.setEnvironment(environ);
-        System.out.println(configuration.toString());
+//        System.out.println(configuration.toString());
     }
 }

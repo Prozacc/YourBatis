@@ -47,6 +47,14 @@ public class UnpooledDataSource implements DataSource {
         return DriverManager.getConnection(url, username, password);
     }
 
+    public String getDriver() {
+        return driver;
+    }
+
+    public String getUrl() {
+        return url;
+    }
+
     @Override
     public PrintWriter getLogWriter() throws SQLException {
         return null;
